@@ -3,5 +3,5 @@
 // dashboard Supabase) setelah fungsi dipasang.
 // Halaman ini dipasang di https://bmbdigitalproject-code.github.io/kirim-draf/
 globalThis.TP_CONFIG = {
-  functionsUrl: "https://GANTI_REF_PROYEK.supabase.co/functions/v1/tiktok",
+  functionsUrl: "https://hegbzsmqaklfiuyeajzg.supabase.co/functions/v1/tiktok",
 };
