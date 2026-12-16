@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirim draf | TikTok Poster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="name">TikTok Poster</span>
+      <nav><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a></nav>
+    </header>
+
+    <!-- Layar 2: akun yang menerima -->
+    <div class="card">
+      <div class="account">
+        <img id="avatar" alt="">
+        <div>
+          <div class="hint">Video akan dikirim ke akun TikTok:</div>
+          <div class="who" id="who">...</div>
+        </div>
+        <div class="spacer"></div>
+        <select id="switch" class="hidden" aria-label="Ganti akun"></select>
+      </div>
+      <div class="row" style="margin-top: 14px">
+        <button class="plain" id="addAccount">Tambah akun lain</button>
+        <button class="plain" id="logout">Keluar</button>
+        <button class="plain" id="deleteAccount">Putuskan dan hapus data akun ini</button>
+      </div>
+      <p class="note">Untuk menambah akun lain (misalnya akun kedua), keluar dulu dari akun TikTok yang
+        sedang aktif di browser ini, lalu klik "Tambah akun lain".</p>
+    </div>
+
+    <!-- Layar 3: pilih video, pratinjau, persetujuan -->
+    <div class="card" id="compose">
+      <h2>Pilih video</h2>
+      <input type="file" id="file" accept="video/mp4,video/quicktime,video/webm">
+      <div class="meta">MP4, MOV, atau WebM. Maksimal 4 GB dan 10 menit.</div>
+      <video id="preview" class="hidden" controls playsinline></video>
+      <div class="meta" id="fileMeta"></div>
+
+      <label class="field" for="caption">Caption (opsional)</label>
+      <textarea id="caption" maxlength="2200" placeholder="Tulis caption dan tagar di sini"></textarea>
+      <div class="row">
+        <button class="plain" id="copyCaption" type="button">Salin caption</button>
+        <span class="note">Draf TikTok tidak membawa caption. Tempel caption ini saat memposting di aplikasi
+          TikTok.</span>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span id="consentText">Saya setuju video ini dikirim ke kotak masuk akun TikTok di atas sebagai draf.
+          Video belum tayang sampai saya memposting sendiri dari aplikasi TikTok.</span>
+      </label>
+
+      <div id="composeMsg" class="msg err hidden"></div>
+      <button id="send" disabled>Kirim sebagai draf ke TikTok</button>
+    </div>
+
+    <!-- Layar 4: status -->
+    <div class="card hidden" id="progressCard">
+      <h2>Status</h2>
+      <progress id="bar" value="0" max="100"></progress>
+      <div id="stateMsg" class="msg info">Mengirim video...</div>
+      <button class="plain hidden" id="again">Kirim video lain</button>
+    </div>
+
+    <div class="card">
+      <h2>Kiriman terakhir</h2>
+      <table class="list">
+        <thead><tr><th>File</th><th>Waktu</th><th>Status</th></tr></thead>
+        <tbody id="history"><tr><td colspan="3" class="note">Belum ada.</td></tr></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <a href="terms.html">Syarat Layanan</a><a href="privacy.html">Kebijakan Privasi</a>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

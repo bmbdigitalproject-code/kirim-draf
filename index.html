@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Poster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="name">TikTok Poster</span>
+      <nav><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a></nav>
+    </header>
+
+    <h1>Kirim video ke TikTok sebagai draf, cek dulu sebelum tayang.</h1>
+    <p class="lead">
+      Pilih video dari komputer, lihat pratinjaunya, lalu kirim ke kotak masuk akun TikTok Anda.
+      Anda membuka draf itu di aplikasi TikTok dan memutuskan sendiri kapan memposting.
+    </p>
+
+    <div class="card">
+      <h2>Masuk</h2>
+      <p class="note">Anda akan dibawa ke halaman TikTok untuk memberi izin. Aplikasi ini hanya meminta
+        dua izin: membaca profil dasar (nama dan foto) dan mengunggah video sebagai draf.</p>
+      <div id="msg" class="msg err hidden"></div>
+      <button id="login">Masuk dengan TikTok</button>
+      <a id="toApp" class="btn hidden" href="app.html">Lanjut ke aplikasi</a>
+    </div>
+
+    <footer>
+      <a href="terms.html">Syarat Layanan</a><a href="privacy.html">Kebijakan Privasi</a>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script type="module">
+    import { activeSession, call } from "./js/api.js";
+
+    const msg = document.getElementById("msg");
+    if (activeSession()) document.getElementById("toApp").classList.remove("hidden");
+
+    document.getElementById("login").addEventListener("click", async (ev) => {
+      ev.target.disabled = true;
+      msg.classList.add("hidden");
+      try {
+        const r = await call("POST", "/auth/start");
+        // Simpan state di tab ini untuk dicocokkan saat kembali dari TikTok.
+        sessionStorage.setItem("tp_state", r.state);
+        location.href = r.authorize_url;
+      } catch (e) {
+        msg.textContent = e.message;
+        msg.classList.remove("hidden");
+        ev.target.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
